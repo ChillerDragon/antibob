@@ -47,5 +47,14 @@ UUID(NETMSG_MAPLIST_GROUP_START, "sv-maplist-start@ddnet.org")
 UUID(NETMSG_MAPLIST_GROUP_END, "sv-maplist-end@ddnet.org")
 
 //
+// game messages
+// the ddnet code base lists them in network.py
+// and not in protocol_ex_msgs.h
+// https://github.com/ddnet/ddnet/issues/13106
+//
+
+UUID(NETMSG_CL_PRACTICE_TELEPORT, "practice-teleport@netmsg.ddnet.org")
+
+//
 // add more uuids below if you need them for your antibob module
 //
