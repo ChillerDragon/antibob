@@ -73,12 +73,6 @@ endfunction()
 # antibob
 ########################################################################
 
-# Include directories
-include_directories(
-  src/antibob
-  src/ddnet
-)
-
 # Find all source files
 file(GLOB_RECURSE POLYBOB_SRCS
   src/ddnet/polybob/*/*.cpp
@@ -125,6 +119,13 @@ set_target_properties(polybob PROPERTIES CXX_CLANG_TIDY "")
 
 add_library(antibot SHARED
   ${ANTIBOB_SRCS}
+)
+
+target_include_directories(
+  polybob
+  PUBLIC
+  src/antibob
+  src/ddnet
 )
 
 target_link_libraries(antibot polybob z)
@@ -175,7 +176,7 @@ foreach(TOOL_SRC ${TOOLS_SRCS})
   add_executable(${TOOL_NAME} ${TOOL_SRC} ${GAMESERVER_FALLBACK_SRCS})
   target_link_libraries(${TOOL_NAME} antibot z curl)
   target_compile_options(${TOOL_NAME} PRIVATE ${OUR_FLAGS_OWN})
-  include_directories(src/gameserver_fallback)
+  target_include_directories(${TOOL_NAME} PRIVATE src/gameserver_fallback)
 endforeach()
 
 ########################################################################
@@ -200,8 +201,8 @@ foreach(TEST_SRC ${TESTS_SRCS})
   )
   target_link_libraries(${TEST_NAME}_bob_test antibot z curl)
   target_compile_options(${TEST_NAME}_bob_test PRIVATE ${OUR_FLAGS_OWN})
-  include_directories(src/test)
-  include_directories(src/gameserver_fallback)
+  target_include_directories(${TEST_NAME}_bob_test PRIVATE src/test)
+  target_include_directories(${TEST_NAME}_bob_test PRIVATE src/gameserver_fallback)
 endforeach()
 
 # tester runner target "make test"
