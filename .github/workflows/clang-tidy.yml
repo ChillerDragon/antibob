@@ -23,22 +23,17 @@ jobs:
         sudo apt-get update -y
         sudo apt-get install \
           cmake \
+          clang-20 \
+          clang-tidy-20 \
           libcurl4-openssl-dev \
           ninja-build \
           pkg-config \
           zlib1g-dev \
           -y
 
-    - name: Install Clang 20
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y wget gnupg lsb-release
-        wget https://apt.llvm.org/llvm.sh
-        chmod +x llvm.sh
-        sudo ./llvm.sh 20 all
-
     - name: Build with clang-tidy
       run: |
+        clang-tidy-20 --version
         mkdir clang-tidy
         cd clang-tidy
         cmake -G Ninja \
