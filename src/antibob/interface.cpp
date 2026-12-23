@@ -1,6 +1,8 @@
 #define ANTIBOTAPI DYNAMIC_EXPORT
 
+#include <antibob_interface.h>
 #include <bob/antibob.h>
+#include <bob/version.h>
 #include <polybob/antibot/antibot_interface.h>
 
 extern "C" {
@@ -42,4 +44,18 @@ void AntibotOnEngineClientDrop(int ClientId, const char *pReason) { pAntibob->On
 bool AntibotOnEngineClientMessage(int ClientId, const void *pData, int Size, int Flags) { return pAntibob->OnEngineClientMessage(ClientId, pData, Size, Flags); }
 bool AntibotOnEngineServerMessage(int ClientId, const void *pData, int Size, int Flags) { return pAntibob->OnEngineServerMessage(ClientId, pData, Size, Flags); }
 bool AntibotOnEngineSimulateClientMessage(int *pClientId, void *pBuffer, int BufferSize, int *pOutSize, int *pFlags) { return pAntibob->OnEngineSimulateClientMessage(pClientId, pBuffer, BufferSize, pOutSize, pFlags); }
+
+///
+/// antibob extensions
+///
+
+int AntibobModuleAbiVersion()
+{
+	return ANTIBOB_ABI_VERSION;
+}
+
+bool AntibobOnUdpRecv(int ClientId, bool IsSixup, const unsigned char *pData, size_t DataSize)
+{
+	return pAntibob->OnUdpRecv(ClientId, IsSixup, pData, DataSize);
+}
 }
