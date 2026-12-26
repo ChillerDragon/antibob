@@ -766,3 +766,11 @@ bool CAntibob::OnEngineSimulateClientMessage(int *pClientId, void *pBuffer, int 
 {
 	return false;
 }
+
+bool CAntibob::OnUdpRecv(int ClientId, bool IsSixup, const unsigned char *pData, size_t DataSize)
+{
+	// char aHex[2048];
+	// str_hex(aHex, sizeof(aHex), pData, DataSize);
+	// log_info("antibob", "got udp packet: %s", aHex);
+	return false;
+}

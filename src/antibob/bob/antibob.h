@@ -171,4 +171,12 @@ public:
 	virtual bool OnEngineClientMessage(int ClientId, const void *pData, int Size, int Flags);
 	virtual bool OnEngineServerMessage(int ClientId, const void *pData, int Size, int Flags);
 	virtual bool OnEngineSimulateClientMessage(int *pClientId, void *pBuffer, int BufferSize, int *pOutSize, int *pFlags);
+
+	///
+	/// antibob extension interface hooks
+	///
+
+	// ClientId can be -1 when it is for example a connless packet
+	// return true to drop the udp packet
+	virtual bool OnUdpRecv(int ClientId, bool IsSixup, const unsigned char *pData, size_t DataSize);
 };
